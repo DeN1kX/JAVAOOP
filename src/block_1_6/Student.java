@@ -9,6 +9,7 @@ public class Student {
 
     Student(String name){
         this.name = name;
+        this.grades = new int[0];
     }
     Student(String name, int...grades){
         for(int i = 0; i < grades.length; i++){
