@@ -1,5 +1,6 @@
 package block_1_6;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Main {
@@ -74,17 +75,20 @@ public class Main {
         City a = new City("A");
         City b = new City("B");
 
-        a.addRoads(b, 5);
-        System.out.println(a.getRoads());
+        a.addRoad(b, 5);
+        System.out.println(a);
 
-        a.addRoads(b, 10);
-        System.out.println(a.getRoads());
+        a.addRoad(b, 10);
+        System.out.println(a);
         System.out.println(a.getRoads().size());
 
         a.removeRoad(b);
         System.out.println(a.getRoads().size());
 
-        City c = new City("C", new Road(a, 15), new Road(b, 20));
+        ArrayList<Road> init = new ArrayList<>();
+        init.add(new Road(a, 15));
+        init.add(new Road(b, 20));
+        City c = new City("C", init);
         System.out.println(c);
 
 

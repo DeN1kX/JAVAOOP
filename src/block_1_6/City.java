@@ -1,56 +1,49 @@
 package block_1_6;
-
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class City {
-    private final String name;
-    private final ArrayList<Road> roads = new ArrayList<>();
+    String name;
+    private ArrayList<Road> roads = new ArrayList<>();
 
     City(String name){
         this.name = name;
     }
-
-    City(String name, Road...roads){
+    City(String name, ArrayList<Road> roads){
         this.name = name;
-        for(Road road : roads){
-            addRoads(road.getDestination(),road.getCost());
+        for(Road r : roads){
+            addRoad(r.destination, r.cost);
         }
     }
 
-    public String getName() {
-        return name;
+    public String toString() {
+        String result = "";
+        for (Road road : roads) {
+            result += name + "-" + road.destination.name + "=" + road.cost + "  ";
+        }
+        return result;
     }
 
-    public void addRoads(City destination, int cost){
-        for(int i = 0; i < roads.size(); i++){
-            Road road = roads.get(i);
-            if(road.getDestination() == destination){
-                roads.set(i,new Road(destination,cost));
+    public ArrayList<Road> getRoads() {
+        return roads;
+    }
+
+    public void addRoad(City destination, int cost){
+        for(Road road : roads){
+            if(road.destination == destination){
+                road.cost = cost;
                 return;
             }
         }
-        roads.add(new Road(destination,cost));
+        roads.add(new Road(destination, cost));
+
     }
 
     public void removeRoad(City destination){
-        for(int i = 0; i < roads.size(); i++){
-            if(roads.get(i).getDestination() == destination){
+        for(int i = 0; i < roads.size(); i++ ){
+            if(roads.get(i).destination == destination){
                 roads.remove(i);
                 return;
             }
         }
-    }
-
-    public ArrayList<Road> getRoads(){
-        return new ArrayList<>(roads);
-    }
-
-    @Override
-    public String toString() {
-        return "City{" +
-                "name='" + name + '\'' +
-                ", roads=" + roads +
-                '}';
     }
 }
