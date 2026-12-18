@@ -6,7 +6,6 @@ import ru.demin.exceptions.ConnectionLostException;
 public class ConnectionReader {
 
     public static void readData() throws ConnectionLostException {
-        // по условию было ermakov.edu; если нужно — замени на свою фамилию
         Connection connection = new Connection("demin.edu");
 
         try {
