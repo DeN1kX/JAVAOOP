@@ -1,7 +1,10 @@
 package ru.demin.people;
 
 import ru.demin.exceptions.InvalidGradeException;
+
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Objects;
 
 public class Student {
     private String name;
@@ -26,7 +29,7 @@ public class Student {
             addGrades(grade);
         }
     }
-    Student(String name, int... grades) {
+    public Student(String name, int... grades) {
         this.name = name;
         this.rule = null; // Правило не задано
         this.grades = new int[0];
@@ -77,5 +80,30 @@ public class Student {
 
     public int[] getGrades() {
         return Arrays.copyOf(grades, grades.length);
+    }
+
+
+
+    void removeLastGrade(){
+        if(grades.length == 0) return;
+        grades = Arrays.copyOf(grades,grades.length - 1);
+    }
+
+
+    //5.1.6
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        Student other = (Student) obj;
+
+        return Objects.equals(name, other.name) &&
+                Double.compare(averageGrade(), other.averageGrade()) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, averageGrade());
     }
 }

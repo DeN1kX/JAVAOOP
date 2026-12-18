@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class BidirectionalCity extends City {
 
-    BidirectionalCity(String name){
+    public BidirectionalCity(String name){
         super(name);
     }
     BidirectionalCity(String name, ArrayList<Road> roads){

@@ -6,7 +6,7 @@ public class City {
     String name;
     private ArrayList<Road> roads = new ArrayList<>();
 
-    City(String name){
+    public City(String name){
         this.name = name;
     }
 
@@ -54,5 +54,43 @@ public class City {
 
     public void removeRoad(City destination){
         removeOneWayRoad(destination);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof City)) return false;
+
+        City other = (City) obj;
+
+        if (roads.size() != other.roads.size()) {
+            return false;
+        }
+
+        for (Road road : roads) {
+            boolean found = false;
+
+            for (Road otherRoad : other.roads) {
+                if (road.destination == otherRoad.destination) {
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) return false;
+        }
+
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = 0;
+
+        for (Road road : roads) {
+            result += System.identityHashCode(road.destination);
+        }
+
+        return result;
     }
 }

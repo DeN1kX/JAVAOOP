@@ -1,6 +1,7 @@
 package ru.demin.math;
+import java.util.Objects;
 
-public class Fractions extends Number{
+public class Fractions extends Number implements Cloneable{
     private final int numerator;
     private final int denominator;
 
@@ -70,5 +71,29 @@ public class Fractions extends Number{
     @Override
     public double doubleValue() {
         return (double) numerator / denominator;
+    }
+
+
+    @Override
+    public boolean equals(Object obj){
+        if(this == obj) return true;
+        if(obj == null || getClass()!= obj.getClass()) return false;
+
+        Fractions other = (Fractions) obj;
+        return numerator == other.numerator && denominator == other.denominator;
+    }
+    @Override
+    public int hashCode(){
+        return Objects.hash(numerator, denominator);
+    }
+
+    //5.2.1
+    @Override
+    public Fractions clone(){
+        try {
+            return (Fractions) super.clone();
+        }catch (CloneNotSupportedException e){
+            throw new AssertionError(e);
+        }
     }
 }
